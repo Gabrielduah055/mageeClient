@@ -21,10 +21,20 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem('magee_token'));
+  const [token, setToken] = useState<string | null>(() => {
+    const stored = localStorage.getItem('magee_token');
+    return stored && stored !== 'undefined' ? stored : null;
+  });
   const [user, setUser] = useState<User | null>(() => {
-    const stored = localStorage.getItem('magee_user');
-    return stored ? JSON.parse(stored) : null;
+    try {
+      const stored = localStorage.getItem('magee_user');
+      if (!stored || stored === 'undefined' || stored === 'null') return null;
+      return JSON.parse(stored) as User;
+    } catch {
+      localStorage.removeItem('magee_user');
+      localStorage.removeItem('magee_token');
+      return null;
+    }
   });
 
   const login = (newToken: string, newUser: User) => {
