@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { bookingsApi } from '../api/client';
-import { Calendar, Clock, MapPin, ArrowRight, Search, Scissors } from 'lucide-react';
+import { Calendar, Clock, MapPin, ArrowRight, Search, Scissors, BadgeCheck } from 'lucide-react';
 
 type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'cancelled';
 
@@ -183,6 +183,12 @@ export default function MyBookings() {
                               <div className={`w-1.5 h-1.5 rounded-full ${sc.dot}`} />
                               {sc.label}
                             </span>
+                            {b.payment_reference && (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs bg-green-50 border border-green-200 text-green-700" style={{ fontWeight: 600 }}>
+                                <BadgeCheck className="w-3 h-3" />
+                                Paid
+                              </span>
+                            )}
                           </div>
                           <p className="text-[#A8A29E] text-xs font-mono">#{b._id.slice(-8).toUpperCase()}</p>
                         </div>
