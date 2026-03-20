@@ -49,6 +49,8 @@ export const bookingsApi = {
     address?: string;
     notes?: string;
     image_url?: string;
+    transport_fee?: number;
+    payment_reference?: string;
   }) => api.post('/bookings', data),
 
   getMy: () => api.get('/bookings/my'),
